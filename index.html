@@ -13,13 +13,47 @@ a{color:var(--accent)}code{background:var(--code);padding:1px 5px;border-radius:
 pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow:auto}pre code{padding:0}
 .table{overflow:auto}table{border-collapse:collapse;margin:12px 0;width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 th{background:var(--code)}
+main p img{width:200px;max-width:31%;margin:6px 8px 6px 0;border-radius:14px;border:1px solid var(--line);vertical-align:top}
 @media (max-width:800px){nav{position:static;width:auto;border:0;border-bottom:1px solid var(--line)}main{margin:0;padding:20px}}
 </style></head>
 <body><nav><h1>ExamPace</h1><p>Documentation, version 1.0.0</p><a href="#overview">Overview</a><a href="#getting-started">Getting started</a><a href="#configuration">Configuration and rebranding</a><a href="#ads">Ads (AdMob)</a><a href="#ai-setup">Optional AI</a><a href="#notifications">Reminders</a><a href="#apis-and-credits">APIs and credits</a><a href="#troubleshooting">Troubleshooting</a><a href="#privacy-policy-template">Privacy policy template</a><a href="#changelog">Changelog</a></nav>
 <main><section><h2 id="overview">ExamPace documentation</h2>
-<p>ExamPace is an adaptive study planner for Android and iOS, built with Flutter. Everything runs on the device; there are no accounts and no server. Ads and AI are optional and both are off by default.</p>
+<p>ExamPace is an adaptive study planner for Android and iOS, built with Flutter. Everything runs on the device and the core app needs no server or user accounts. Ads and AI are optional and both are off by default.</p>
 <p>Online copy of this documentation: <a href="https://elvin5002.github.io/codecanyon_proj/">https://elvin5002.github.io/codecanyon_proj/</a></p>
 <div class="table"><table><thead><tr><th>Guide</th><th>What it covers</th></tr></thead><tbody><tr><td><a href="#getting-started">Getting started</a></td><td>Requirements, first run, release builds</td></tr><tr><td><a href="#configuration">Configuration and rebranding</a></td><td>App name, package id, colours, icon, feature flags</td></tr><tr><td><a href="#ads">Ads (AdMob)</a></td><td>Turning ads on, your AdMob IDs, consent</td></tr><tr><td><a href="#ai-setup">Optional AI</a></td><td>Firebase project, Cloud Function proxy, OpenAI, Groq or Gemini</td></tr><tr><td><a href="#notifications">Reminders</a></td><td>How study reminders work on Android and iOS</td></tr><tr><td><a href="#troubleshooting">Troubleshooting</a></td><td>Common build and runtime problems</td></tr><tr><td><a href="#apis-and-credits">External services, APIs and credits</a></td><td>Every API the app can call, quick tests, font and icon credits</td></tr><tr><td><a href="#privacy-policy-template">Privacy policy template</a></td><td>Starting point for your store listing</td></tr><tr><td><a href="#changelog">Changelog</a></td><td>Versions</td></tr></tbody></table></div>
+<h3 id="overview-screenshots">Screenshots</h3>
+<p>The main screens (dark theme, sample data):</p>
+<p><img src="images/01-today.png" alt="Today: the day's sessions with Start, Mark done, Done partly and Skip" title="Today: the day's sessions with Start, Mark done, Done partly and Skip" loading="lazy"> <img src="images/02-plan.png" alt="Plan: Week view with sessions spread before each deadline" title="Plan: Week view with sessions spread before each deadline" loading="lazy"> <img src="images/03-subjects.png" alt="Subjects: exam dates, priority, colour and countdown" title="Subjects: exam dates, priority, colour and countdown" loading="lazy"></p>
+<p><img src="images/04-subject-edit.png" alt="Subject edit: add topics with hour estimates; Import from syllabus (optional AI)" title="Subject edit: add topics with hour estimates; Import from syllabus (optional AI)" loading="lazy"> <img src="images/06-syllabus-topics.png" alt="Syllabus import: AI-suggested topics with hours, all editable before saving" title="Syllabus import: AI-suggested topics with hours, all editable before saving" loading="lazy"> <img src="images/07-progress.png" alt="Progress: week bar, % done per subject, ahead or behind pace" title="Progress: week bar, % done per subject, ahead or behind pace" loading="lazy"></p>
+<p>Key interactions:</p>
+<ul><li>
+<strong>Today:</strong> tap Start to open the focus timer, or use the menu on a session for Mark done, Done partly (enter minutes) or Skip. Missed and partly done time moves to later days automatically.
+</li><li>
+<strong>Subjects &gt; Add subject:</strong> set the exam date, priority and topics. The plan is rebuilt as soon as you save.
+</li><li>
+<strong>At risk:</strong> when the time left is not enough, the subject shows "At risk – Xh short". Tap it to see fixes: add study hours, drop topics or move the date.
+</li><li>
+<strong>Import from syllabus (AI on):</strong> paste a syllabus, tap Suggest topics, untick or edit topics, then Add.
+</li></ul>
+<h3 id="overview-costs-of-third-party-services">Costs of third-party services</h3>
+<p>ExamPace itself has no running costs: the core app works offline. The optional features use third-party services, and <strong>you (the buyer) are responsible for all costs of these services</strong> and for accepting their terms:</p>
+<ul><li>
+<strong>Google AdMob:</strong> free to use, but subject to Google's policies and payment terms.
+</li><li>
+<strong>Firebase:</strong> the AI proxy needs the <strong>Blaze (pay-as-you-go) plan</strong>. Cloud Functions, Firestore (usage counters), Authentication and App Check are billed by Google when usage goes past the free quota.
+</li><li>
+<strong>AI providers:</strong> <strong>OpenAI, Groq and Gemini charge for API usage</strong> with your own key, depending on the model and the amount of text. Set the daily limits (see <a href="#ai-setup">Optional AI</a>) and a budget alert in your provider account and in Google Cloud Billing.
+</li></ul>
+<p>The author does not pay for or resell any of these services.</p>
+<h3 id="overview-ai-disclosure">AI disclosure</h3>
+<p>Parts of this item were made with AI tools:</p>
+<ul><li>
+<strong>Source code, tests and documentation</strong> were written with the help of an AI coding assistant (Anthropic Claude). The author directed, reviewed, tested and edited all of it.
+</li><li>
+<strong>App icon and preview images:</strong> not made with AI image tools. The preview images are real screenshots of the app.
+</li><li>
+<strong>In the app:</strong> the optional AI features (syllabus import, at-risk tips) call the AI provider you configure. They are off by default.
+</li></ul>
 <p>Third-party licences are listed in <code>THIRD_PARTY.md</code> in the package root. Support and updates: see the item page on CodeCanyon.</p></section><section><h2 id="getting-started">Getting started</h2>
 <h3 id="getting-started-requirements">Requirements</h3>
 <ul><li>
@@ -51,12 +85,24 @@ Change the package id, app name and icon first (<a href="#configuration">configu
 </li><li>
 Set <code>version:</code> in <code>pubspec.yaml</code> and <code>AppConfig.appVersion</code> to the same value.
 </li><li>
-Android: create your upload keystore and <code>android/key.properties</code> (see Flutter's "Build and release an Android app" guide), then
+Android: set up release signing (below), then
 <pre><code>flutter build appbundle</code></pre>
 </li><li>
-iOS: open <code>ios/Runner.xcworkspace</code> in Xcode, choose your team and bundle id, then
+iOS: open <code>ios/Runner.xcworkspace</code> in Xcode, select <strong>Runner &gt; Signing &amp; Capabilities</strong>, choose <strong>your own team</strong> (the project ships with no team) and bundle id, then
 <pre><code>flutter build ipa</code></pre>
 </li></ol>
+<h3 id="getting-started-release-signing-android">Release signing (Android)</h3>
+<p><code>android/app/build.gradle.kts</code> reads your signing key from <code>android/key.properties</code>.</p>
+<ol><li>
+Create an upload keystore once (keep it and its passwords safe; you need them for every update):
+<pre><code>keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre>
+</li><li>
+Copy <code>android/key.properties.example</code> to <code>android/key.properties</code> and fill in <code>storePassword</code>, <code>keyPassword</code>, <code>keyAlias</code> and <code>storeFile</code> (the path to your <code>.jks</code> file).
+</li><li>
+Build. Release builds are now signed with your key. Check with <code>keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk</code>.
+</li></ol>
+<p>If <code>key.properties</code> is missing, release builds fall back to the debug key so <code>flutter run --release</code> works, and Gradle prints a warning. Never publish such a build. <code>key.properties</code>, <code>*.jks</code> and <code>*.keystore</code> are in <code>.gitignore</code>; never commit or share them.</p>
+<p>Android SDK levels are set in <code>android/app/build.gradle.kts</code>: <code>compileSdk = 36</code>, <code>targetSdk = 36</code>, <code>minSdk = 24</code> (Android 7.0).</p>
 <h3 id="getting-started-project-layout">Project layout</h3>
 <pre><code>lib/
   app/          app start, router, shell
@@ -110,6 +156,7 @@ iOS: every PNG in <code>ios/Runner/Assets.xcassets/AppIcon.appiconset/</code> (s
 <h3 id="configuration-sample-syllabi-ai-import">Sample syllabi (AI import)</h3>
 <p><code>lib/config/syllabus_samples.dart</code> holds the "Try a sample" texts on the Import from syllabus screen. The chips are hidden while the list is empty.</p></section><section><h2 id="ads">Ads (AdMob)</h2>
 <p>Ads are <strong>off</strong> by default. With <code>adsEnabled = false</code> the app never starts the Google Mobile Ads SDK and makes no ad requests.</p>
+<p>&gt; <strong>Costs and terms:</strong> AdMob is free to use, but you are responsible for your AdMob account, its policies and payments. See <a href="#overview">Costs of third-party services</a>.</p>
 <h3 id="ads-turning-ads-on">Turning ads on</h3>
 <ol><li>
 Create an app and ad units (banner and interstitial) in your AdMob account.
@@ -142,6 +189,7 @@ turn a pasted syllabus into topics with hour estimates (Subject &gt; Import from
 </li><li>
 show a short tip for a subject that is at risk. A tip is a suggestion only and never changes the plan.
 </li></ul>
+<p>&gt; <strong>Costs:</strong> OpenAI, Groq and Gemini, and Firebase Cloud Functions, Firestore and the Blaze plan, all have their own usage costs, paid by you. Set the daily limits below and budget alerts with your AI provider and in Google Cloud Billing.</p>
 <h3 id="ai-setup-how-it-works">How it works</h3>
 <p>The app never holds an AI key. It calls two Firebase Cloud Functions in <code>functions/</code>, <code>extractTopics</code> and <code>riskTip</code>. They call OpenAI, Groq or Gemini with your key, which is stored as a Firebase secret, and return checked JSON. Only the pasted text, or subject and topic names with hours, are sent.</p>
 <p>The proxy:</p>
@@ -152,12 +200,13 @@ checks output (at most 40 topics, 15 min–20 h each in 15-min steps, tips of 20
 </li><li>
 times out after 20 s;
 </li><li>
-limits each install to <code>AI_DAILY_LIMIT</code> calls per day (default 20). The count is kept in memory per function instance, so it is a soft limit;
+only accepts calls from your app: <strong>App Check is enforced by default</strong>, and every call needs a <strong>signed-in Firebase user</strong> (the app signs in anonymously, with no login screen);
 </li><li>
-supports Firebase App Check (<code>ENFORCE_APP_CHECK=true</code>);
+limits each user to <code>AI_DAILY_LIMIT</code> calls per day (default 20) <strong>and</strong> the whole project to <code>AI_GLOBAL_DAILY_LIMIT</code> calls per day (default 500). The counters are stored in Firestore and updated in a transaction, so the caller cannot reset them, and the project limit caps your bill even if someone creates many anonymous users;
 </li><li>
 logs only error codes.
 </li></ul>
+<p>Firestore holds only the usage counters (<code>aiUsage/{date}</code> and <code>aiUsage/{date}/users/{uid}</code>, a number and an expiry date). <code>firestore.rules</code> blocks all access from apps; only the functions write the counters.</p>
 <h3 id="ai-setup-setup">Setup</h3>
 <ol><li>
 Create a Firebase project and switch it to the Blaze (pay-as-you-go) plan, which Cloud Functions needs.
@@ -170,6 +219,20 @@ Configure the functions:
 <pre><code>cd functions
 cp .env.example .env</code></pre>
  In <code>.env</code>, set <code>AI_PROVIDER</code> (<code>openai</code>, <code>groq</code> or <code>gemini</code>) and <code>AI_MODEL</code> (required, no default; use a current model name from your provider's documentation). With <code>groq</code>, pick a model that supports strict structured outputs (Groq docs: Structured Outputs), for example <code>openai/gpt-oss-20b</code>; other Groq models reject the request. Groq has a free plan with low rate limits, fine for testing. Optional: <code>AI_DAILY_LIMIT</code>, <code>AI_REGION</code>, <code>ENFORCE_APP_CHECK</code>.
+ Optional: <code>AI_DAILY_LIMIT</code>, <code>AI_GLOBAL_DAILY_LIMIT</code>, <code>AI_REGION</code>. Keep <code>ENFORCE_APP_CHECK=true</code>; set it to <code>false</code> only for local tests with the Firebase emulator.
+</li><li>
+In the Firebase console:
+<ul><li>
+<strong>Authentication &gt; Sign-in method:</strong> enable <strong>Anonymous</strong>.
+</li><li>
+<strong>Firestore Database:</strong> create a database (production mode). Then deploy the rules from the app folder:
+<pre><code>firebase deploy --only firestore:rules</code></pre>
+ Optional: add a TTL policy on the field <code>expiresAt</code> of the collection group <code>users</code> and of <code>aiUsage</code> to delete old counters.
+</li><li>
+<strong>App Check:</strong> register your Android app with <strong>Play Integrity</strong> (add your app's SHA-256 fingerprints from your upload key and from Play App Signing in Project settings), and your iOS app with <strong>App Attest</strong> (add the App Attest capability in Xcode: Runner &gt; Signing &amp; Capabilities) or <strong>DeviceCheck</strong>.
+</li><li>
+<strong>Debug builds</strong> use the App Check debug provider. Run the app once with AI on, copy the debug token from the log (Android: Logcat line with "DebugAppCheckProvider"; iOS: Xcode console line with "App Check debug token"), and add it in App Check &gt; Apps &gt; Manage debug tokens.
+</li></ul>
 </li><li>
 Store your key as a secret:
 <pre><code>firebase functions:secrets:set AI_API_KEY</code></pre>
@@ -182,7 +245,7 @@ npm run deploy</code></pre>
 If you set <code>AI_REGION</code>, use the same value for <code>AppConfig.aiRegion</code>. Then set <code>aiEnabled = true</code> in <code>lib/config/app_config.dart</code>, or try it in one build with <code>flutter run --dart-define=AI_ENABLED=true</code>.
 </li></ol>
 <h3 id="ai-setup-errors-the-user-sees">Errors the user sees</h3>
-<div class="table"><table><thead><tr><th>Situation</th><th>Message</th></tr></thead><tbody><tr><td>No topics found in the text</td><td>"Couldn't extract topics from that text."</td></tr><tr><td>Daily limit reached</td><td>"AI is busy right now. Try again later or add topics yourself."</td></tr><tr><td>Network, provider, timeout or setup problem</td><td>"Couldn't reach the AI service. Try again or add topics yourself."</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Situation</th><th>Message</th></tr></thead><tbody><tr><td>No topics found in the text</td><td>"Couldn't extract topics from that text."</td></tr><tr><td>Daily limit reached</td><td>"AI is busy right now. Try again later or add topics yourself."</td></tr><tr><td>Network, provider, timeout or setup problem (also: App Check token rejected, Anonymous sign-in not enabled)</td><td>"Couldn't reach the AI service. Try again or add topics yourself."</td></tr></tbody></table></div>
 <p>If <code>aiEnabled</code> is true but Firebase is not configured, the AI entry points still show and every call shows the last message. Check the device log for the reason.</p></section><section><h2 id="notifications">Study reminders</h2>
 <ul><li>
 The app schedules a local notification a few minutes before each planned session (default 10; users choose 5–60 in Settings). It keeps at most 50 pending reminders and reschedules them whenever the plan changes.
@@ -207,8 +270,9 @@ iOS asks for permission the first time.
 </li></ul></section><section><h2 id="apis-and-credits">External services, APIs and credits</h2>
 <h3 id="apis-and-credits-external-services-and-apis">External services and APIs</h3>
 <p>ExamPace works fully offline. It calls external services only when you turn the matching feature on.</p>
-<div class="table"><table><thead><tr><th>Service</th><th>Used for</th><th>When</th><th>Link</th></tr></thead><tbody><tr><td>Google AdMob (Google Mobile Ads SDK)</td><td>Banner and interstitial ads</td><td>Only with <code>adsEnabled = true</code></td><td><a href="https://admob.google.com">https://admob.google.com</a> and <a href="https://developers.google.com/admob/flutter">https://developers.google.com/admob/flutter</a></td></tr><tr><td>Google User Messaging Platform</td><td>Ad consent form (GDPR and similar laws)</td><td>Only with ads on</td><td><a href="https://developers.google.com/admob/flutter/privacy">https://developers.google.com/admob/flutter/privacy</a></td></tr><tr><td>Firebase (Core, Cloud Functions)</td><td>Runs the AI proxy, so the AI key never ships in the app</td><td>Only with <code>aiEnabled = true</code></td><td><a href="https://firebase.google.com/docs/functions">https://firebase.google.com/docs/functions</a></td></tr><tr><td>Firebase App Check (optional)</td><td>Lets only your app call the AI proxy</td><td>Optional with AI on</td><td><a href="https://firebase.google.com/docs/app-check">https://firebase.google.com/docs/app-check</a></td></tr><tr><td>OpenAI API</td><td>AI provider option</td><td>AI on, <code>AI_PROVIDER=openai</code></td><td><a href="https://platform.openai.com/docs">https://platform.openai.com/docs</a></td></tr><tr><td>Groq API (OpenAI-compatible)</td><td>AI provider option, has a free plan</td><td>AI on, <code>AI_PROVIDER=groq</code></td><td><a href="https://console.groq.com/docs">https://console.groq.com/docs</a></td></tr><tr><td>Google Gemini API</td><td>AI provider option</td><td>AI on, <code>AI_PROVIDER=gemini</code></td><td><a href="https://ai.google.dev/gemini-api/docs">https://ai.google.dev/gemini-api/docs</a></td></tr></tbody></table></div>
-<p>No analytics, crash reporting or login services are included.</p>
+<div class="table"><table><thead><tr><th>Service</th><th>Used for</th><th>When</th><th>Link</th></tr></thead><tbody><tr><td>Google AdMob (Google Mobile Ads SDK)</td><td>Banner and interstitial ads</td><td>Only with <code>adsEnabled = true</code></td><td><a href="https://admob.google.com">https://admob.google.com</a> and <a href="https://developers.google.com/admob/flutter">https://developers.google.com/admob/flutter</a></td></tr><tr><td>Google User Messaging Platform</td><td>Ad consent form (GDPR and similar laws)</td><td>Only with ads on</td><td><a href="https://developers.google.com/admob/flutter/privacy">https://developers.google.com/admob/flutter/privacy</a></td></tr><tr><td>Firebase (Core, Cloud Functions)</td><td>Runs the AI proxy, so the AI key never ships in the app</td><td>Only with <code>aiEnabled = true</code></td><td><a href="https://firebase.google.com/docs/functions">https://firebase.google.com/docs/functions</a></td></tr><tr><td>Firebase App Check</td><td>Lets only your app call the AI proxy (enforced by default)</td><td>With AI on</td><td><a href="https://firebase.google.com/docs/app-check">https://firebase.google.com/docs/app-check</a></td></tr><tr><td>Firebase Authentication (anonymous)</td><td>Gives each install a user id for the daily limit; no login screen</td><td>With AI on</td><td><a href="https://firebase.google.com/docs/auth/flutter/anonymous-auth">https://firebase.google.com/docs/auth/flutter/anonymous-auth</a></td></tr><tr><td>Cloud Firestore</td><td>Stores the AI usage counters (server side only)</td><td>With AI on</td><td><a href="https://firebase.google.com/docs/firestore">https://firebase.google.com/docs/firestore</a></td></tr><tr><td>OpenAI API</td><td>AI provider option</td><td>AI on, <code>AI_PROVIDER=openai</code></td><td><a href="https://platform.openai.com/docs">https://platform.openai.com/docs</a></td></tr><tr><td>Groq API (OpenAI-compatible)</td><td>AI provider option, has a free plan</td><td>AI on, <code>AI_PROVIDER=groq</code></td><td><a href="https://console.groq.com/docs">https://console.groq.com/docs</a></td></tr><tr><td>Google Gemini API</td><td>AI provider option</td><td>AI on, <code>AI_PROVIDER=gemini</code></td><td><a href="https://ai.google.dev/gemini-api/docs">https://ai.google.dev/gemini-api/docs</a></td></tr></tbody></table></div>
+<p>No analytics, crash reporting or login screens are included. With AI on, the app signs in anonymously to Firebase only to apply the daily limit.</p>
+<p>All of these services are run by third parties and may cost money; you pay for your own usage (see <a href="#overview">Costs of third-party services</a>).</p>
 <h3 id="apis-and-credits-quick-ways-to-test">Quick ways to test</h3>
 <ul><li>
 <strong>Core app:</strong> <code>flutter run</code> with no setup at all. It needs no keys or accounts.
@@ -222,7 +286,19 @@ iOS asks for permission the first time.
 <h3 id="apis-and-credits-credits">Credits</h3>
 <div class="table"><table><thead><tr><th>Asset</th><th>Licence</th><th>Link</th></tr></thead><tbody><tr><td>Inter font 4.1 by Rasmus Andersson</td><td>SIL Open Font License 1.1 (<code>assets/fonts/inter/OFL.txt</code>)</td><td><a href="https://github.com/rsms/inter">https://github.com/rsms/inter</a></td></tr><tr><td>Material Icons (from the Flutter SDK)</td><td>Apache-2.0</td><td><a href="https://fonts.google.com/icons">https://fonts.google.com/icons</a></td></tr></tbody></table></div>
 <p>No images, illustrations or audio are bundled. The full list of packages and licences is in <code>THIRD_PARTY.md</code> at the package root.</p></section><section><h2 id="troubleshooting">Troubleshooting</h2>
-<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td><code>flutter pub get</code> fails</td><td>Use Flutter stable 3.38 or newer (<code>flutter --version</code>). Run <code>flutter clean</code>, then <code>flutter pub get</code> again.</td></tr><tr><td>iOS: <code>pod install</code> fails with an encoding error</td><td>Run <code>export LANG=en_US.UTF-8</code> in the same terminal, then <code>cd ios &amp;&amp; pod install</code>.</td></tr><tr><td>iOS simulator build fails in "Thin Binary" (<code>lipo -verify_arch</code>)</td><td>Happens with Flutter 3.38.5 and Xcode 27. Build for Apple Silicon simulators only: <code>FLUTTER_XCODE_ARCHS=arm64 flutter run</code>. A newer Flutter release may fix it.</td></tr><tr><td>Android build: "Execution failed for task ':app:checkDebugAarMetadata'" or desugaring errors</td><td>Use the Android SDK and JDK that <code>flutter doctor</code> asks for (JDK 17). Core library desugaring is already enabled in <code>android/app/build.gradle.kts</code>.</td></tr><tr><td>Release APK is large (about 66 MB)</td><td>That APK holds every CPU type. Use <code>flutter build appbundle</code> for Google Play, or <code>flutter build apk --split-per-abi</code> for separate APKs.</td></tr><tr><td>No reminders arrive</td><td>Allow notifications for the app. On Android 12+, also allow "Alarms &amp; reminders" if the system asks. Some phones stop background apps; turn off battery optimisation for the app. See <a href="#notifications">notifications.md</a>.</td></tr><tr><td>No ads show</td><td><code>adsEnabled</code> is <code>false</code> by default. With your own IDs, new AdMob units can take a few hours to serve. Test with Google's test IDs first. See <a href="#ads">ads.md</a>.</td></tr><tr><td>"Couldn't reach the AI service" every time</td><td>Check, in order: <code>aiEnabled</code> is true; <code>flutterfire configure</code> was run; functions are deployed (<code>firebase functions:list</code>); the <code>AI_API_KEY</code> secret is set; <code>AI_MODEL</code> is a valid model for your provider; <code>AppConfig.aiRegion</code> matches <code>AI_REGION</code>. Read the function logs with <code>firebase functions:log</code>.</td></tr><tr><td>Groq returns an error for every request</td><td>The model must support strict structured outputs (for example <code>openai/gpt-oss-20b</code>).</td></tr><tr><td><code>firebase deploy</code> says the project must be on the Blaze plan</td><td>Cloud Functions with secrets need Blaze. Without Blaze, keep <code>aiEnabled = false</code>; the rest of the app works fully.</td></tr><tr><td>Backup import says the file is not valid</td><td>Only files exported by ExamPace (<code>examPace-backup-&lt;date&gt;.json</code>) can be imported.</td></tr><tr><td>Changed a database table and the app crashes</td><td>Regenerate code: <code>dart run build_runner build --delete-conflicting-outputs --force-jit</code>, and add a migration in <code>lib/data/db/</code>.</td></tr></tbody></table></div></section><section><h2 id="privacy-policy-template">Privacy policy template (edit before use)</h2>
+<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td><code>flutter pub get</code> fails</td><td>Use Flutter stable 3.38 or newer (<code>flutter --version</code>). Run <code>flutter clean</code>, then <code>flutter pub get</code> again.</td></tr><tr><td>iOS: <code>pod install</code> fails with an encoding error</td><td>Run <code>export LANG=en_US.UTF-8</code> in the same terminal, then <code>cd ios &amp;&amp; pod install</code>.</td></tr><tr><td>iOS simulator build fails in "Thin Binary" (<code>lipo -verify_arch</code>)</td><td>Happens with Flutter 3.38.5 and Xcode 27. Build for Apple Silicon simulators only: <code>FLUTTER_XCODE_ARCHS=arm64 flutter run</code>. A newer Flutter release may fix it.</td></tr><tr><td>Android build: "Execution failed for task ':app:checkDebugAarMetadata'" or desugaring errors</td><td>Use the Android SDK and JDK that <code>flutter doctor</code> asks for (JDK 17). Core library desugaring is already enabled in <code>android/app/build.gradle.kts</code>.</td></tr><tr><td>Release APK is large (about 66 MB)</td><td>That APK holds every CPU type. Use <code>flutter build appbundle</code> for Google Play, or <code>flutter build apk --split-per-abi</code> for separate APKs.</td></tr><tr><td>No reminders arrive</td><td>Allow notifications for the app. On Android 12+, also allow "Alarms &amp; reminders" if the system asks. Some phones stop background apps; turn off battery optimisation for the app. See <a href="#notifications">notifications.md</a>.</td></tr><tr><td>No ads show</td><td><code>adsEnabled</code> is <code>false</code> by default. With your own IDs, new AdMob units can take a few hours to serve. Test with Google's test IDs first. See <a href="#ads">ads.md</a>.</td></tr><tr><td>"Couldn't reach the AI service" every time</td><td>Check, in order: <code>aiEnabled</code> is true; <code>flutterfire configure</code> was run; functions are deployed (<code>firebase functions:list</code>); the <code>AI_API_KEY</code> secret is set; <code>AI_MODEL</code> is a valid model for your provider; <code>AppConfig.aiRegion</code> matches <code>AI_REGION</code>. Read the function logs with <code>firebase functions:log</code>.</td></tr><tr><td>Groq returns an error for every request</td><td>The model must support strict structured outputs (for example <code>openai/gpt-oss-20b</code>).</td></tr><tr><td><code>firebase deploy</code> says the project must be on the Blaze plan</td><td>Cloud Functions with secrets need Blaze. Without Blaze, keep <code>aiEnabled = false</code>; the rest of the app works fully.</td></tr><tr><td>Backup import says the file is not valid</td><td>Only files exported by ExamPace (<code>examPace-backup-&lt;date&gt;.json</code>) can be imported.</td></tr><tr><td>Changed a database table and the app crashes</td><td>Regenerate code: <code>dart run build_runner build --delete-conflicting-outputs --force-jit</code>, and add a migration in <code>lib/data/db/</code>.</td></tr></tbody></table></div>
+<h3 id="troubleshooting-ai-couldn-t-reach-the-ai-service-after-setup">AI: "Couldn't reach the AI service" after setup</h3>
+<ul><li>
+<strong>Anonymous sign-in is off:</strong> Firebase console &gt; Authentication &gt; Sign-in method &gt; enable Anonymous.
+</li><li>
+<strong>App Check rejects the call:</strong> in debug builds, add the debug token from the log (see <a href="#ai-setup">Optional AI</a>). In release builds, check that Play Integrity has your SHA-256 fingerprints and that the iOS app is registered with App Attest or DeviceCheck. The function log shows <code>unauthenticated</code> or an App Check error.
+</li><li>
+<strong>Firestore database not created:</strong> the function log shows a Firestore error. Create the database and deploy <code>firestore.rules</code>.
+</li><li>
+<strong>"AI is busy":</strong> the per-user or project daily limit was reached. Raise <code>AI_DAILY_LIMIT</code> / <code>AI_GLOBAL_DAILY_LIMIT</code> in <code>functions/.env</code> and deploy again.
+</li></ul>
+<h3 id="troubleshooting-android-release-build-is-signed-with-the-debug-key">Android release build is signed with the debug key</h3>
+<p><code>android/key.properties</code> is missing or its <code>storeFile</code> path is wrong. See Getting started &gt; Release signing.</p></section><section><h2 id="privacy-policy-template">Privacy policy template (edit before use)</h2>
 <p>This template is a starting point, not legal advice. Remove the sections for features you have turned off, fill in the bracketed parts, host the result and put its URL in <code>AppConfig.privacyPolicyUrl</code>.</p>
 <p>---</p>
 <p><strong>[App name] Privacy Policy</strong> — last updated [date]</p>
@@ -230,8 +306,18 @@ iOS asks for permission the first time.
 <p><strong>Your study data stays on your device.</strong> Subjects, topics, study time, sessions and settings are stored only in a database on your device. We have no accounts and no servers that receive this data. Exported backup files are created only when you choose to export them, and you decide where they go.</p>
 <p><strong>Notifications.</strong> If you allow them, the app schedules study reminders on your device. No reminder data leaves the device.</p>
 <p><strong>[Only if ads are on] Advertising.</strong> The app shows ads from Google AdMob. Google may collect device identifiers and usage data to show and measure ads, as described in Google's privacy policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Where required, the app asks for your consent first, and you can change your choice in Settings &gt; Ad privacy choices.</p>
-<p><strong>[Only if AI is on] AI suggestions.</strong> When you use "Import from syllabus" or AI tips, the text you paste, or your subject and topic names with hours, is sent through our server (Google Firebase Cloud Functions) to [OpenAI / Groq / Google Gemini] to create suggestions. We do not store this text. [Provider]'s handling is described in its own policy: [link].</p>
+<p><strong>[Only if AI is on] AI suggestions.</strong> When you use "Import from syllabus" or AI tips, the text you paste, or your subject and topic names with hours, is sent through our server (Google Firebase Cloud Functions) to [OpenAI / Groq / Google Gemini] to create suggestions. We do not store this text. To apply a daily usage limit, the app signs in to Google Firebase Authentication anonymously (a random user id, no name or email) and uses Firebase App Check to confirm requests come from the genuine app; our server keeps only a count of AI requests per user id per day, deleted after about a week. [Provider]'s handling is described in its own policy: [link].</p>
 <p><strong>Children.</strong> [State your audience and any age limits.]</p>
 <p><strong>Contact.</strong> [email]</p></section><section><h2 id="changelog">Changelog</h2>
 <h3 id="changelog-1-0-0-unreleased">1.0.0 — unreleased</h3>
-<p>First release: adaptive study plan with missed-session rescheduling, feasibility check with fixes, focus timer, study reminders, progress, JSON backup, light/dark theme. Optional AdMob ads and optional AI (syllabus import, risk tips) through a Firebase Cloud Function proxy.</p></section></main></body></html>
+<p>First release: adaptive study plan with missed-session rescheduling, feasibility check with fixes, focus timer, study reminders, progress, JSON backup, light/dark theme. Optional AdMob ads and optional AI (syllabus import, risk tips) through a Firebase Cloud Function proxy.</p>
+<p>Resubmission changes (Envato review, CR-001):</p>
+<ul><li>
+AI functions: App Check enforced by default, Firebase anonymous sign-in required, daily limits per user and per project kept in Firestore; <code>firestore.rules</code> added.
+</li><li>
+Android: fixed <code>compileSdk</code>/<code>targetSdk</code> 36 and <code>minSdk</code> 24; release signing read from <code>android/key.properties</code>.
+</li><li>
+iOS: no development team in the project; choose your own.
+</li><li>
+Docs: screenshots, costs of third-party services, AI disclosure, release signing.
+</li></ul></section></main></body></html>
