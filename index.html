@@ -46,15 +46,22 @@ main p img{width:200px;max-width:31%;margin:6px 8px 6px 0;border-radius:14px;bor
 </li></ul>
 <p>The author does not pay for or resell any of these services.</p>
 <h3 id="overview-ai-disclosure">AI disclosure</h3>
-<p>Parts of this item were made with AI tools:</p>
+<p>AI tools were used to make parts of this item. Part by part:</p>
 <ul><li>
-<strong>Source code, tests and documentation</strong> were written with the help of an AI coding assistant (Anthropic Claude). The author directed, reviewed, tested and edited all of it.
+<strong>Source code</strong> (Flutter app and Cloud Functions): written with the help of an AI coding assistant (Anthropic Claude). Most of the code was produced this way. The author directed the work and reviewed, tested and edited all of it.
 </li><li>
-<strong>App icon and preview images:</strong> not made with AI image tools. The preview images are real screenshots of the app.
+<strong>Tests:</strong> written the same way, with the AI coding assistant. They all run and pass.
+</li><li>
+<strong>UI design:</strong> the screens, colours and layout were made in Flutter code with the same AI coding assistant, under the author's direction.
+</li><li>
+<strong>Documentation and item description:</strong> drafted with the AI coding assistant, then reviewed and edited by the author.
+</li><li>
+<strong>App icon:</strong> a line drawing supplied by the author. Not made with AI image tools.
+</li><li>
+<strong>Preview images and screenshots:</strong> real screenshots of the app. The 590x300 preview is put together by a script from those screenshots and the icon. No AI image tools were used.
 </li><li>
 <strong>In the app:</strong> the optional AI features (syllabus import, at-risk tips) call the AI provider you configure. They are off by default.
-</li></ul>
-<p>Third-party licences are listed in <code>THIRD_PARTY.md</code> in the package root. Support and updates: see the item page on CodeCanyon.</p></section><section><h2 id="getting-started">Getting started</h2>
+</li></ul></section><section><h2 id="getting-started">Getting started</h2>
 <h3 id="getting-started-requirements">Requirements</h3>
 <ul><li>
 Flutter stable 3.38 (tested with 3.38.5, Dart 3.10.4).
@@ -63,7 +70,7 @@ Android: Android Studio and the Android SDK that Flutter 3.38 asks for (<code>fl
 </li><li>
 iOS: a Mac with Xcode and CocoaPods; the app runs on iOS 15.0 and newer.
 </li><li>
-Node.js 22 and the Firebase CLI, <strong>only</strong> if you turn on the optional AI features.
+Node.js 24 (LTS) and the Firebase CLI, <strong>only</strong> if you turn on the optional AI features.
 </li></ul>
 <h3 id="getting-started-first-run">First run</h3>
 <pre><code>flutter pub get
@@ -237,7 +244,7 @@ In the Firebase console:
 Store your key as a secret:
 <pre><code>firebase functions:secrets:set AI_API_KEY</code></pre>
 </li><li>
-Install, test and deploy:
+Install, test and deploy. The functions run on <strong>Node.js 24</strong> (<code>engines</code> in <code>functions/package.json</code> and <code>runtime: nodejs24</code> in <code>firebase.json</code>); use Node.js 24 locally too (<code>node --version</code>):
 <pre><code>npm install
 npm test
 npm run deploy</code></pre>
@@ -286,7 +293,7 @@ iOS asks for permission the first time.
 <h3 id="apis-and-credits-credits">Credits</h3>
 <div class="table"><table><thead><tr><th>Asset</th><th>Licence</th><th>Link</th></tr></thead><tbody><tr><td>Inter font 4.1 by Rasmus Andersson</td><td>SIL Open Font License 1.1 (<code>assets/fonts/inter/OFL.txt</code>)</td><td><a href="https://github.com/rsms/inter">https://github.com/rsms/inter</a></td></tr><tr><td>Material Icons (from the Flutter SDK)</td><td>Apache-2.0</td><td><a href="https://fonts.google.com/icons">https://fonts.google.com/icons</a></td></tr></tbody></table></div>
 <p>No images, illustrations or audio are bundled. The full list of packages and licences is in <code>THIRD_PARTY.md</code> at the package root.</p></section><section><h2 id="troubleshooting">Troubleshooting</h2>
-<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td><code>flutter pub get</code> fails</td><td>Use Flutter stable 3.38 or newer (<code>flutter --version</code>). Run <code>flutter clean</code>, then <code>flutter pub get</code> again.</td></tr><tr><td>iOS: <code>pod install</code> fails with an encoding error</td><td>Run <code>export LANG=en_US.UTF-8</code> in the same terminal, then <code>cd ios &amp;&amp; pod install</code>.</td></tr><tr><td>iOS simulator build fails in "Thin Binary" (<code>lipo -verify_arch</code>)</td><td>Happens with Flutter 3.38.5 and Xcode 27. Build for Apple Silicon simulators only: <code>FLUTTER_XCODE_ARCHS=arm64 flutter run</code>. A newer Flutter release may fix it.</td></tr><tr><td>Android build: "Execution failed for task ':app:checkDebugAarMetadata'" or desugaring errors</td><td>Use the Android SDK and JDK that <code>flutter doctor</code> asks for (JDK 17). Core library desugaring is already enabled in <code>android/app/build.gradle.kts</code>.</td></tr><tr><td>Release APK is large (about 66 MB)</td><td>That APK holds every CPU type. Use <code>flutter build appbundle</code> for Google Play, or <code>flutter build apk --split-per-abi</code> for separate APKs.</td></tr><tr><td>No reminders arrive</td><td>Allow notifications for the app. On Android 12+, also allow "Alarms &amp; reminders" if the system asks. Some phones stop background apps; turn off battery optimisation for the app. See <a href="#notifications">notifications.md</a>.</td></tr><tr><td>No ads show</td><td><code>adsEnabled</code> is <code>false</code> by default. With your own IDs, new AdMob units can take a few hours to serve. Test with Google's test IDs first. See <a href="#ads">ads.md</a>.</td></tr><tr><td>"Couldn't reach the AI service" every time</td><td>Check, in order: <code>aiEnabled</code> is true; <code>flutterfire configure</code> was run; functions are deployed (<code>firebase functions:list</code>); the <code>AI_API_KEY</code> secret is set; <code>AI_MODEL</code> is a valid model for your provider; <code>AppConfig.aiRegion</code> matches <code>AI_REGION</code>. Read the function logs with <code>firebase functions:log</code>.</td></tr><tr><td>Groq returns an error for every request</td><td>The model must support strict structured outputs (for example <code>openai/gpt-oss-20b</code>).</td></tr><tr><td><code>firebase deploy</code> says the project must be on the Blaze plan</td><td>Cloud Functions with secrets need Blaze. Without Blaze, keep <code>aiEnabled = false</code>; the rest of the app works fully.</td></tr><tr><td>Backup import says the file is not valid</td><td>Only files exported by ExamPace (<code>examPace-backup-&lt;date&gt;.json</code>) can be imported.</td></tr><tr><td>Changed a database table and the app crashes</td><td>Regenerate code: <code>dart run build_runner build --delete-conflicting-outputs --force-jit</code>, and add a migration in <code>lib/data/db/</code>.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td><code>flutter pub get</code> fails</td><td>Use Flutter stable 3.38 or newer (<code>flutter --version</code>). Run <code>flutter clean</code>, then <code>flutter pub get</code> again.</td></tr><tr><td>iOS: <code>pod install</code> fails with an encoding error</td><td>Run <code>export LANG=en_US.UTF-8</code> in the same terminal, then <code>cd ios &amp;&amp; pod install</code>.</td></tr><tr><td>iOS simulator build fails in "Thin Binary" (<code>lipo -verify_arch</code>)</td><td>Happens with Flutter 3.38.5 and Xcode 27. Build for Apple Silicon simulators only: <code>FLUTTER_XCODE_ARCHS=arm64 flutter run</code>. A newer Flutter release may fix it.</td></tr><tr><td>Android build: "Execution failed for task ':app:checkDebugAarMetadata'" or desugaring errors</td><td>Use the Android SDK and JDK that <code>flutter doctor</code> asks for (JDK 17). Core library desugaring is already enabled in <code>android/app/build.gradle.kts</code>.</td></tr><tr><td>Release APK is large (about 66 MB)</td><td>That APK holds every CPU type. Use <code>flutter build appbundle</code> for Google Play, or <code>flutter build apk --split-per-abi</code> for separate APKs.</td></tr><tr><td>No reminders arrive</td><td>Allow notifications for the app. On Android 12+, also allow "Alarms &amp; reminders" if the system asks. Some phones stop background apps; turn off battery optimisation for the app. See <a href="#notifications">notifications.md</a>.</td></tr><tr><td>No ads show</td><td><code>adsEnabled</code> is <code>false</code> by default. With your own IDs, new AdMob units can take a few hours to serve. Test with Google's test IDs first. See <a href="#ads">ads.md</a>.</td></tr><tr><td>"Couldn't reach the AI service" every time</td><td>Check, in order: <code>aiEnabled</code> is true; <code>flutterfire configure</code> was run; functions are deployed (<code>firebase functions:list</code>); the <code>AI_API_KEY</code> secret is set; <code>AI_MODEL</code> is a valid model for your provider; <code>AppConfig.aiRegion</code> matches <code>AI_REGION</code>. Read the function logs with <code>firebase functions:log</code>.</td></tr><tr><td>Groq returns an error for every request</td><td>The model must support strict structured outputs (for example <code>openai/gpt-oss-20b</code>).</td></tr><tr><td><code>firebase deploy</code> reports an unsupported or deprecated Node.js runtime</td><td>The functions target Node.js 24 (<code>runtime: nodejs24</code> in <code>firebase.json</code>). Update the Firebase CLI (<code>npm install -g firebase-tools</code>). If Google later retires Node.js 24, change both <code>firebase.json</code> and <code>functions/package.json</code> to the newest supported version and redeploy.</td></tr><tr><td><code>firebase deploy</code> says the project must be on the Blaze plan</td><td>Cloud Functions with secrets need Blaze. Without Blaze, keep <code>aiEnabled = false</code>; the rest of the app works fully.</td></tr><tr><td>Backup import says the file is not valid</td><td>Only files exported by ExamPace (<code>examPace-backup-&lt;date&gt;.json</code>) can be imported.</td></tr><tr><td>Changed a database table and the app crashes</td><td>Regenerate code: <code>dart run build_runner build --delete-conflicting-outputs --force-jit</code>, and add a migration in <code>lib/data/db/</code>.</td></tr></tbody></table></div>
 <h3 id="troubleshooting-ai-couldn-t-reach-the-ai-service-after-setup">AI: "Couldn't reach the AI service" after setup</h3>
 <ul><li>
 <strong>Anonymous sign-in is off:</strong> Firebase console &gt; Authentication &gt; Sign-in method &gt; enable Anonymous.
@@ -320,4 +327,10 @@ Android: fixed <code>compileSdk</code>/<code>targetSdk</code> 36 and <code>minSd
 iOS: no development team in the project; choose your own.
 </li><li>
 Docs: screenshots, costs of third-party services, AI disclosure, release signing.
+</li></ul>
+<p>Second resubmission (Envato review, CR-002):</p>
+<ul><li>
+Cloud Functions runtime moved from Node.js 22 to Node.js 24 (LTS).
+</li><li>
+AI disclosure lists each part of the item.
 </li></ul></section></main></body></html>
